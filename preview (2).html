@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CA Energy Expert</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f7fb}
+header{background:#0B2F63;color:#fff;padding:20px;text-align:center}
+nav{background:#174C97;padding:10px;text-align:center}
+nav a{color:#fff;margin:0 15px;text-decoration:none}
+section{padding:40px 20px;max-width:1200px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.btn{background:#F7941D;color:#fff;padding:12px 20px;border:none;border-radius:6px;cursor:pointer}
+.contact{background:#0B2F63;color:#fff;text-align:center}
+input,select{width:100%;padding:10px;margin:5px 0 15px}
+footer{background:#061C3C;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>CA ENERGY EXPERT</h1>
+<p>Consultoria em Eficiência Energética</p>
+</header>
+
+<nav>
+<a href="#servicos">Serviços</a>
+<a href="#calculadora">Calculadora Técnica</a>
+<a href="#contato">Contato</a>
+</nav>
+
+<section>
+<h2>Engenharia Elétrica com Excelência Técnica</h2>
+<p>Projetos Elétricos em BIM, SPDA, UFV, Subestações Aéreas e Abrigadas.</p>
+</section>
+
+<section id="servicos">
+<h2>Serviços</h2>
+<div class="cards">
+<div class="card">Projetos Elétricos em BIM</div>
+<div class="card">SPDA e Gerenciamento de Risco</div>
+<div class="card">Projetos UFV</div>
+<div class="card">Subestações Aéreas</div>
+<div class="card">Subestações Abrigadas</div>
+</div>
+</section>
+
+<section id="calculadora">
+<h2>Calculadora Técnica Elétrica</h2>
+
+<div class="card">
+<h3>Corrente Elétrica</h3>
+<input type="number" id="pot" placeholder="Potência (W)">
+<select id="ten">
+<option value="127">127V</option>
+<option value="220">220V</option>
+<option value="380">380V</option>
+</select>
+<button class="btn" onclick="calcCorrente()">Calcular</button>
+<p id="r1"></p>
+</div>
+
+<br>
+
+<div class="card">
+<h3>Consumo de Energia</h3>
+<input type="number" id="kw" placeholder="Potência (kW)">
+<input type="number" id="horas" placeholder="Horas por dia">
+<input type="number" id="tarifa" placeholder="Tarifa R$/kWh">
+<button class="btn" onclick="calcConsumo()">Calcular</button>
+<p id="r2"></p>
+</div>
+
+<br>
+
+<div class="card">
+<h3>Sistema Solar</h3>
+<input type="number" id="consumo" placeholder="Consumo mensal (kWh)">
+<button class="btn" onclick="calcSolar()">Calcular</button>
+<p id="r3"></p>
+</div>
+</section>
+
+<section id="contato" class="contact">
+<h2>Contato</h2>
+<p>📍 Itapecuru Mirim - MA</p>
+<p>📞 (98) 98541-3114</p>
+<p>📧 lucasfernandes12092000@gmail.com</p>
+</section>
+
+<footer>© 2025 CA Energy Expert</footer>
+
+<script>
+function calcCorrente(){
+let p=parseFloat(document.getElementById('pot').value)||0;
+let t=parseFloat(document.getElementById('ten').value)||1;
+document.getElementById('r1').innerHTML='Corrente: '+(p/t).toFixed(2)+' A';
+}
+function calcConsumo(){
+let kw=parseFloat(document.getElementById('kw').value)||0;
+let h=parseFloat(document.getElementById('horas').value)||0;
+let ta=parseFloat(document.getElementById('tarifa').value)||0;
+let kwh=kw*h*30;
+document.getElementById('r2').innerHTML='Consumo mensal: '+kwh.toFixed(2)+' kWh | Custo: R$ '+(kwh*ta).toFixed(2);
+}
+function calcSolar(){
+let c=parseFloat(document.getElementById('consumo').value)||0;
+let kwp=(c/120).toFixed(2);
+document.getElementById('r3').innerHTML='Sistema estimado: '+kwp+' kWp';
+}
+</script>
+</body>
+</html>
